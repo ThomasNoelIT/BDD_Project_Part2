@@ -140,6 +140,22 @@ CREATE TABLE `DJ` (
     FOREIGN KEY (`DJ_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+INSERT INTO `DJ` (
+    `DJ_ID`
+  )
+  VALUES (
+    '7'
+  ),
+  (
+    '8'
+  ),
+  (
+    '9'
+  ),
+  (
+    '10'
+  );
+
 -- ----------------------------
 -- Table structure for EMPLOYEE
 -- ----------------------------
@@ -213,7 +229,7 @@ CREATE TABLE `EVENT` (
     `EVENT_ID` int(11) CHECK (EVENT_ID > 0),
     `EVENT_NAME` varchar(255) NOT NULL CHECK (LEN(EVENT_NAME) > 0 AND LEN(EVENT_NAME) < 255)),
     `EVENT_DATE` date NOT NULL CHECK (EVENT_DATE like '____-__-__'), --ajouter check date de création de la société
-    `EVENT_DESCRIPTION` varchar(255) NOT NULL CHECK (LEN(EVENT_DESCRIPTION) > 0 AND LEN(EVENT_DESCRIPTION) < 255)),
+    `EVENT_DESCRIPTION` varchar(255) CHECK (LEN(EVENT_DESCRIPTION) >= 0 AND LEN(EVENT_DESCRIPTION) < 255)),
     'EVENT_ID_CLIENT' int(11) NOT NULL CHECK (EVENT_ID_CLIENT > 0),
     'EVENT_ID_MANAGER' int(11) NOT NULL CHECK (EVENT_ID_MANAGER > 0),
     'EVENT_ID_PLANNER' int(11) NOT NULL CHECK (EVENT_ID_PLANNER > 0),
@@ -226,6 +242,97 @@ CREATE TABLE `EVENT` (
     PRIMARY KEY (`EVENT_ID`),
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+INSERT INTO `EVENT` (
+    `EVENT_ID`,
+    `EVENT_NAME`,
+    `EVENT_DATE`,
+    'EVENT_DESCRIPTION',
+    'EVENT_ID_CLIENT',
+    'EVENT_ID_MANAGER',
+    'EVENT_ID_PLANNER',
+    'EVENT_ID_DJ',
+    'EVENT_THEME_NAME',
+    'EVENT_TYPE',
+    'EVENT_ID_LOCALISATION',
+    'EVENT_RENTAL_FEES',
+    'EVENT_PLAYLIST_NAME'
+  )
+VALUES (
+    `1`,
+    `Madeline's Divorce Party Part I`,
+    `2023-04-01`,
+    'Madeline want to celebrate her divorce and party hard. On the first day, she want to feel a bit emotional and wants a darker theme.',
+    '1',
+    '1',
+    '3',
+    '7',
+    'Vampires',
+    'Divorce',
+    '3',
+    '1500',
+    'Vampire Mood'
+  ),
+  (
+    `2`,
+    `Vincent's Birthday Party`,
+    `2023-04-01`,
+    '',
+    '5',
+    '1',
+    '4',
+    '8',
+    'Lord of the Rings',
+    'Birthday',
+    '1',
+    '950',
+    'Fantasy 2'
+  ),
+  (
+    `3`,
+    `Madeline's Divorce Party Part II	`,
+    `2023-04-03`,
+    'Madeline want to celebrate her divorce and party hard. On the second day, she want to get back on her feet with a tropical theme. We need lots of balloons to brighten up the place.',
+    '1T',
+    '2',
+    '5',
+    '9',
+    'Tropical',
+    'Divorce',
+    '3',
+    '1000',
+    'Summer Vibes'
+  )
+  (
+    `4`,
+    `Cynthia's Goodbye Party`,
+    `2023-04-03`,
+    'Lydia wants to organise a goodbye party for her good friend Cynthia.',
+    '9',
+    '2',
+    '6',
+    '10',
+    'Tropical',
+    'Goodbye Party',
+    '2',
+    '9000',
+    ''
+  )
+  (
+    `5`,
+    `Mother's Birthday Party`,
+    `2023-04-05`,
+    'Sydney want's to organize a suprise party for her daugher who's really into vampires.',
+    '3',
+    '1',
+    '3',
+    '8',
+    'Vampires',
+    'Birthday',
+    '',
+    '',
+    'Spooky'
+  );
+
 -- ----------------------------
 -- Table structure for EVENT_PLANNER
 -- ----------------------------
@@ -233,6 +340,22 @@ CREATE TABLE `PLANNER` (
     `PLANNER_ID` int(11) CHECK (PLANNER_ID > 0),
     FOREIGN KEY (`PLANNER_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+      
+INSERT INTO `PLANNER` (
+    `PLANNER_ID`
+  )
+  VALUES (
+    '3'
+  ),
+  (
+    '4'
+  ),
+  (
+    '5'
+  ),
+  (
+    '6'
+  );
 
 -- ----------------------------
 -- Table structure for GENRE
@@ -244,6 +367,79 @@ CREATE TABLE GENRE (
   PRIMARY KEY (ID, NAME),
   CONSTRAINT FK_GENRE_PARENT FOREIGN KEY (PARENT_ID) REFERENCES GENRE (ID)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO `GENRE` (
+    `NAME`
+  )
+  VALUES (
+    'Pop'
+  ),
+  (
+    'Rock'
+  ),
+  (
+    'Dance'
+  ),
+  (
+    'Hip Hop'
+  ),
+  (
+    'Electronic'
+  ),
+  (
+    'Jazz'
+  ),
+  (
+    'Blues'
+  ),
+  (
+    'Country'
+  ),
+  (
+    'Classical'
+  ),
+  (
+    'Folk'
+  ),
+  (
+    'Metal'
+  ),
+  (
+    'Electronic Pop'
+  ),
+  (
+    'Art Pop'
+  ),
+  (
+    'Indie Rock'
+  ),
+  (
+    'Trip Hop'
+  ),
+  (
+    'Dance Pop'
+  ),
+  (
+    'R&B'
+  ),
+  (
+    'Heavy Metal'
+  ),
+  (
+    'House'
+  ),
+  (
+    'Bluegrass'
+  ),
+  (
+    'Indie folk'
+  ),
+  (
+    'Rap'
+  ),
+  (
+    'Pop rock'
+  );
 
 -- ----------------------------
 -- Table structure for LOCALISATION
@@ -276,13 +472,45 @@ INSERT TO `LOCALISATION` (
     'Near the city center'
   ),
   (
-    '1',
+    '2',
     'Avenue Louise',
     'Brussels',
     '1050',
     'Belgium',
     'High-end shopping district'
-  ); --AJOUTER LES 4 AUTRES LIGNES
+  ),
+  (
+    '3',
+    'Rue des Bouchers',
+    'Brussels',
+    '1000',
+    'Belgium',
+    'Famous restaurant street'
+  ),
+  (
+    '4',
+    'Quai des Charbonnages',
+    'Antwerp',
+    '2000',
+    'Belgium',
+    'On the waterfront'
+  ),
+  (
+    '5',
+    'Grand-Place',
+    'Tournai',
+    '7500',
+    'Belgium',
+    'Historic town center'
+  ),
+  (
+    '6',
+    'Chaussée de Louvain',
+    'Leuven',
+    '3000',
+    'Belgium',
+    'University district'
+  );
 
 -- ----------------------------
 -- Table structure for MANAGER
@@ -291,6 +519,16 @@ CREATE TABLE `MANAGER` (
     `MANAGER_ID` int(11) CHECK (MANAGER_ID > 0),
     FOREIGN KEY (`MANAGER_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+      
+INSERT INTO `MANAGER` (
+    `MANAGER_ID`
+  )
+  VALUES (
+    '1'
+  ),
+  (
+    '2'
+  );
 
 -- ----------------------------
 -- Table structure for PLAYLIST
@@ -299,6 +537,34 @@ CREATE TABLE `PLAYLIST` (
     `PLAYLIST_NAME` varchar(255) CHECK (LEN(PLAYLIST_NAME) > 0),
     PRIMARY KEY (`PLAYLIST_NAME`),
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+      
+INSERT INTO `PLAYLIST` (
+    `PLAYLIST_NAME`
+  )
+  VALUES (
+    'Vampire Mood'
+  ),
+  (
+    'Spooky'
+  ),
+  (
+    'Fantasy 1'
+  ),
+  (
+    'Fantasy 2'
+  ),
+  (
+    'Summer Vibes'
+  ),
+  (
+    'Beach'
+  ),
+  (
+    'Generic Playlist'
+  ),
+  (
+    'Basic Playlist'
+  );
 
 -- ----------------------------
 -- Table structure for SONG
@@ -313,6 +579,184 @@ CREATE TABLE `SONG` (
     PRIMARY KEY (`SONG_TRACK_NUMBER`),
     FOREIGN KEY (`SONG_CD_NUMBER`) REFERENCES `CD` (`CD_NUMBER`) ON UPDATE CASCADE,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+      
+INSERT TO `SONG` (
+    `SONG_CD_NUMBER`,
+    `SONG_TRACK_NUMBER`,
+    `SONG_TITLE`,
+    `SONG_ARTIST`,
+    `SONG_DURATION`,
+    `SONG_GENRE`
+  )
+  VALUES 
+  (
+    `1`,
+    `2`,
+    `Swim`,
+    `Madonna`,
+    `4:00`,
+    `Pop`
+  ),
+  (
+    `1`,
+    `4`,
+    `Candy Perfume Girl`,
+    `Madonna`,
+    `4:36,
+    `Electronic Pop`
+  ),
+  (
+    `1`,
+    `8`,
+    `Shanti/Ashtangi`,
+    `Madonna`,
+    `4:29`,
+    `Electronic Pop`
+  ),
+  (
+    `1`,
+    `11`,
+    `To Have and Not to Hold`,
+    `Madonna`,
+    `5:23`,
+    `Electronic Pop`
+  ),
+  (
+    `2`,
+    `2`,
+    `You`,
+    `Janet Jackson`,
+    `4:42`,
+    `Trip Hop`
+  ),
+  (
+    `2`,
+    `5`,
+    `Together Again`,
+    `Janet Jackson`,
+    `5:01,
+    `Dance Pop`
+  ),
+  (
+    `2`,
+    `8`,
+    `Special`,
+    `Janet Jackson`,
+    `4:57`,
+    `R&B`
+  ),
+  (
+    `3`,
+    `1`,
+    `Army of Me`,
+    `Björk`,
+    `3:54`,
+    `Art Pop`
+  ),
+  (
+    `3`,
+    `5`,
+    `It's Oh So Quiet`,
+    `Björk`,
+    `3:38`,
+    `Art Pop`
+  ),
+  (
+    `3`,
+    `8`,
+    `I Miss You`,
+    `Björk`,
+    `4:04`,
+    `Art Pop`
+  ),
+  (
+    `4`,
+    `1`,
+    `The Queen is Dead`,
+    `The Smiths`,
+    `6:24`,
+    `Rock`
+  ),
+  (
+    `4`,
+    `3`,
+    `I Know It's Over`,
+    `The Smiths`,
+    `5:49`,
+    `Indie Rock`
+  ),
+  (
+    `4`,
+    `7`,
+    `The Boy with the Thorn in His Side`,
+    `The Smiths`,
+    `3:16`,
+    `Indie Rock`
+  ),
+  (
+    `4`,
+    `9`,
+    `There Is a Light That Never Goes Out`,
+    `The Smiths`,
+    `4:03`,
+    `Indie Rock`
+  ),
+  (
+    `4`,
+    `10`,
+    `Some Girls Are Bigger Than Others`,
+    `The Smiths`,
+    `3:14`,
+    `Rock`
+  ),
+  (
+    `5`,
+    `2`,
+    `Beautiful`,
+    `Christina Aguilera`,
+    `4:00`,
+    `Pop`
+  ),
+  (
+    `5`,
+    `4`,
+    `Cruz`,
+    `Christina Aguilera`,
+    `3:49`,
+    `Pop`
+  ),
+  (
+    `5`,
+    `10`,
+    `Keep on Singin' My Song`,
+    `Christina Aguilera`,
+    `6:31`,
+    `Pop`
+  ),
+  (
+    `6`,
+    `1`,
+    `...Baby One More Time`,
+    `Britney Spears`,
+    `3:30`,
+    `Pop`
+  ),
+  (
+    `6`,
+    `3`,
+    `Sometimes`,
+    `Britney Spears`,
+    `4:05`,
+    `Pop`
+  ),
+  (
+    `6`,
+    `6`,
+    `From the Bottom of My Broken Heart`,
+    `Britney Spears`,
+    `5:11`,
+    `Pop`
+  );
 
 -- ----------------------------
 -- Table structure for SPECIALISATION
@@ -362,3 +806,24 @@ CREATE TABLE `THEME` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
+INSERT INTO `THEME` (
+    `THEME_NAME`
+  )
+  VALUES (
+    'Vampires'
+  ),
+  (
+    'Lord of the Rings'
+  ),
+  (
+    'Tropical'
+  ),
+  (
+    'Mean Girls'
+  ),
+  (
+    'Clueless'
+  ),
+  (
+    'Matrix'
+  );
