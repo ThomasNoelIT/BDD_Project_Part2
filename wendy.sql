@@ -127,44 +127,8 @@ INSERT INTO `CLIENT` (
     'l.hamilton@randatmail.com',
     '502-0443-48'
   );
-  
-  -- ----------------------------
--- Table structure for PLAYLIST
+
 -- ----------------------------
-CREATE TABLE `PLAYLIST` (
-    `PLAYLIST_NAME` varchar(255) CHECK (length(PLAYLIST_NAME) > 0),
-    PRIMARY KEY (`PLAYLIST_NAME`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-      
-INSERT INTO `PLAYLIST` (
-    `PLAYLIST_NAME`
-  )
-  VALUES (
-    'Vampire Mood'
-  ),
-  (
-    'Spooky'
-  ),
-  (
-    'Fantasy 1'
-  ),
-  (
-    'Fantasy 2'
-  ),
-  (
-    'Summer Vibes'
-  ),
-  (
-    'Beach'
-  ),
-  (
-    'Generic Playlist'
-  ),
-  (
-    'Basic Playlist'
-  );
-  
-  -- ----------------------------
 -- Table structure for EMPLOYEE
 -- ----------------------------
 CREATE TABLE `EMPLOYEE` (
@@ -229,192 +193,6 @@ VALUES (
     'Tijs Michiel',
     'Verwest'
   );
-  
-  -- ----------------------------
--- Table structure for GENRE
--- ----------------------------
-CREATE TABLE GENRE (
-  ID_GENRE int(11) NOT NULL AUTO_INCREMENT CHECK (ID_GENRE > 0),
-  NAME_GENRE varchar(255) NOT NULL CHECK((length(NAME_GENRE) > 0 AND length(NAME_GENRE) < 255)),
-  PARENT_ID int(11) DEFAULT NULL,
-  PRIMARY KEY (ID_GENRE, NAME_GENRE),
-  CONSTRAINT FK_GENRE_PARENT FOREIGN KEY (PARENT_ID) REFERENCES GENRE (ID_GENRE)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-INSERT INTO `GENRE` (
-    `NAME_GENRE`
-  )
-  VALUES (
-    'Pop'
-  ),
-  (
-    'Rock'
-  ),
-  (
-    'Dance'
-  ),
-  (
-    'Hip Hop'
-  ),
-  (
-    'Electronic'
-  ),
-  (
-    'Jazz'
-  ),
-  (
-    'Blues'
-  ),
-  (
-    'Country'
-  ),
-  (
-    'Classical'
-  ),
-  (
-    'Folk'
-  ),
-  (
-    'Metal'
-  ),
-  (
-    'Electronic Pop'
-  ),
-  (
-    'Art Pop'
-  ),
-  (
-    'Indie Rock'
-  ),
-  (
-    'Trip Hop'
-  ),
-  (
-    'Dance Pop'
-  ),
-  (
-    'R&B'
-  ),
-  (
-    'Heavy Metal'
-  ),
-  (
-    'House'
-  ),
-  (
-    'Bluegrass'
-  ),
-  (
-    'Indie folk'
-  ),
-  (
-    'Rap'
-  ),
-  (
-    'Pop rock'
-  );
-  
-  -- ----------------------------
--- Table structure for THEME
--- ----------------------------
-CREATE TABLE `THEME` (
-    `THEME_NAME` varchar(255) CHECK (length(THEME_NAME) > 0 AND length(THEME_NAME) < 255),
-    PRIMARY KEY (`THEME_NAME`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-
-INSERT INTO `THEME` (
-    `THEME_NAME`
-  )
-  VALUES (
-    'Vampires'
-  ),
-  (
-    'Lord of the Rings'
-  ),
-  (
-    'Tropical'
-  ),
-  (
-    'Mean Girls'
-  ),
-  (
-    'Clueless'
-  ),
-  (
-    'Matrix'
-  );
-
--- ----------------------------
--- Table structure for LOCALISATION
--- ----------------------------
-CREATE TABLE `LOCALISATION` (
-    `LOCALISATION_ID` int(11) CHECK (LOCALISATION_ID > 0),
-    `LOCALISATION_STREET` varchar(255) NOT NULL CHECK (length(LOCALISATION_STREET) > 0 AND length(LOCALISATION_STREET) < 255),
-    `LOCALISATION_CITY` varchar(255) NOT NULL CHECK (length(LOCALISATION_CITY) > 0 AND length(LOCALISATION_CITY) < 255),
-    `LOCALISATION_ZIPCODE` int(11) NOT NULL CHECK (LOCALISATION_ZIPCODE LIKE '%____%'),
-    `LOCALISATION_COUNTRY` varchar(255) NOT NULL CHECK (length(LOCALISATION_COUNTRY) > 0 AND length(LOCALISATION_COUNTRY) < 255),
-    `LOCALISATION_COMMENT` varchar(255) NOT NULL CHECK (length(LOCALISATION_COMMENT) > 0 AND length(LOCALISATION_COMMENT) < 255),
-    PRIMARY KEY (`LOCALISATION_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-INSERT INTO `LOCALISATION` (
-    `LOCALISATION_ID`,
-    `LOCALISATION_STREET`,
-    `LOCALISATION_CITY`,
-    `LOCALISATION_ZIPCODE`,
-    `LOCALISATION_COUNTRY`,
-    `LOCALISATION_COMMENT`
-  )
-  VALUES 
-  (
-    '1',
-    'Rue des Lilas',
-    'Brussels',
-    '1000',
-    'Belgium',
-    'Near the city center'
-  ),
-  (
-    '2',
-    'Avenue Louise',
-    'Brussels',
-    '1050',
-    'Belgium',
-    'High-end shopping district'
-  ),
-  (
-    '3',
-    'Rue des Bouchers',
-    'Brussels',
-    '1000',
-    'Belgium',
-    'Famous restaurant street'
-  ),
-  (
-    '4',
-    'Quai des Charbonnages',
-    'Antwerp',
-    '2000',
-    'Belgium',
-    'On the waterfront'
-  ),
-  (
-    '5',
-    'Grand-Place',
-    'Tournai',
-    '7500',
-    'Belgium',
-    'Historic town center'
-  ),
-  (
-    '6',
-    'Chaussée de Louvain',
-    'Leuven',
-    '3000',
-    'Belgium',
-    'University district'
-  );
 
 -- ----------------------------
 -- Table structure for EVENT
@@ -422,17 +200,17 @@ INSERT INTO `LOCALISATION` (
 CREATE TABLE `EVENT` (
     `EVENT_ID` int(11) CHECK (EVENT_ID > 0),
     `EVENT_NAME` varchar(255) NOT NULL CHECK (length(EVENT_NAME) > 0 AND length(EVENT_NAME) < 255),
-    `EVENT_DATE` date NOT NULL CHECK ('EVENT_DATE like ` ____-__-__`'), /*ajouter check date de création de la société*/
+    `EVENT_DATE` date NOT NULL, /*CHECK ('EVENT_DATE like ` ____-__-__`'), /*ajouter check date de création de la société*/
     `EVENT_DESCRIPTION` varchar(255) CHECK (length(EVENT_DESCRIPTION) >= 0 AND length(EVENT_DESCRIPTION) < 255),
     `EVENT_ID_CLIENT` int(11) NOT NULL CHECK (EVENT_ID_CLIENT > 0),
     `EVENT_ID_MANAGER` int(11) NOT NULL CHECK (EVENT_ID_MANAGER > 0),
     `EVENT_ID_PLANNER` int(11) NOT NULL CHECK (EVENT_ID_PLANNER > 0),
     `EVENT_ID_DJ` int(11) NOT NULL CHECK (EVENT_ID_DJ > 0),
-    `EVENT_THEME_NAME` varchar(255) NOT NULL CHECK (length(EVENT_THEME_NAME) > 0 AND length(EVENT_THEME_NAME) < 255),
-    `EVENT_TYPE` varchar(255) NOT NULL CHECK (length(EVENT_TYPE) > 0 AND length(EVENT_TYPE) < 255),
-    `EVENT_ID_LOCALISATION` int(11) CHECK (EVENT_ID_LOCALISATION >= 0),
-    `EVENT_RENTAL_FEES` DECIMAL(11,2) CHECK (EVENT_RENTAL_FEES >= 0) CHECK ((EVENT_ID_LOCALISATION IS NULL AND EVENT_RENTAL_FEES IS NULL) OR (EVENT_RENTAL_FEES IS NOT NULL)),
-    `EVENT_PLAYLIST_NAME` varchar(255) NOT NULL CHECK (length(EVENT_PLAYLIST_NAME) > 0 AND length(EVENT_PLAYLIST_NAME) < 255),
+    `EVENT_THEME_NAME` varchar(255) NOT NULL /*CHECK (length(EVENT_THEME_NAME) > 0 AND length(EVENT_THEME_NAME) < 255)*/,
+    `EVENT_TYPE` varchar(255) NOT NULL /*CHECK (length(EVENT_TYPE) > 0 AND length(EVENT_TYPE) < 255)*/,
+    `EVENT_ID_LOCALISATION` int(11) /*CHECK (EVENT_ID_LOCALISATION >= 0)*/,
+    `EVENT_RENTAL_FEES` DECIMAL(11,2) /*CHECK (EVENT_RENTAL_FEES >= 0) CHECK ((EVENT_ID_LOCALISATION IS NULL AND EVENT_RENTAL_FEES IS NULL) OR (EVENT_RENTAL_FEES IS NOT NULL))*/,
+    `EVENT_PLAYLIST_NAME` varchar(255) NOT NULL /*CHECK (length(EVENT_PLAYLIST_NAME) > 0 AND length(EVENT_PLAYLIST_NAME) < 255)*/,
     PRIMARY KEY (`EVENT_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -531,7 +309,7 @@ VALUES (
 -- Table structure for DJ
 -- ----------------------------
 CREATE TABLE `DJ` (
-    `DJ_ID` int(11) CHECK (DJ_ID > 0),
+    `DJ_ID` int(11) /*CHECK (DJ_ID > 0)*/,
     FOREIGN KEY (`DJ_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -555,7 +333,7 @@ INSERT INTO `DJ` (
 -- Table structure for EVENT_PLANNER
 -- ----------------------------
 CREATE TABLE `PLANNER` (
-    `PLANNER_ID` int(11) CHECK (PLANNER_ID > 0),
+    `PLANNER_ID` int(11) /*CHECK (PLANNER_ID > 0)*/,
     FOREIGN KEY (`PLANNER_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
       
@@ -576,10 +354,165 @@ INSERT INTO `PLANNER` (
   );
 
 -- ----------------------------
+-- Table structure for GENRE
+-- ----------------------------
+CREATE TABLE GENRE (
+  `ID_GENRE` int(11) AUTO_INCREMENT /*CHECK (ID_GENRE > 0)*/,
+  `NAME_GENRE` varchar(255) NOT NULL /*CHECK((length(NAME_GENRE) > 0 AND length(NAME_GENRE) < 255))*/,
+  `PARENT_ID` int(11) DEFAULT NULL,
+  PRIMARY KEY (ID_GENRE, NAME_GENRE),
+  CONSTRAINT FK_GENRE_PARENT FOREIGN KEY (PARENT_ID) REFERENCES GENRE (ID_GENRE)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO `GENRE` (
+    `NAME_GENRE`
+  )
+  VALUES (
+    'Pop'
+  ),
+  (
+    'Rock'
+  ),
+  (
+    'Dance'
+  ),
+  (
+    'Hip Hop'
+  ),
+  (
+    'Electronic'
+  ),
+  (
+    'Jazz'
+  ),
+  (
+    'Blues'
+  ),
+  (
+    'Country'
+  ),
+  (
+    'Classical'
+  ),
+  (
+    'Folk'
+  ),
+  (
+    'Metal'
+  ),
+  (
+    'Electronic Pop'
+  ),
+  (
+    'Art Pop'
+  ),
+  (
+    'Indie Rock'
+  ),
+  (
+    'Trip Hop'
+  ),
+  (
+    'Dance Pop'
+  ),
+  (
+    'R&B'
+  ),
+  (
+    'Heavy Metal'
+  ),
+  (
+    'House'
+  ),
+  (
+    'Bluegrass'
+  ),
+  (
+    'Indie folk'
+  ),
+  (
+    'Rap'
+  ),
+  (
+    'Pop rock'
+  );
+
+-- ----------------------------
+-- Table structure for LOCALISATION
+-- ----------------------------
+CREATE TABLE `LOCALISATION` (
+    `LOCALISATION_ID` int(11) CHECK (LOCALISATION_ID > 0),
+    `LOCALISATION_STREET` varchar(255) NOT NULL CHECK (length(LOCALISATION_STREET) > 0 AND length(LOCALISATION_STREET) < 255),
+    `LOCALISATION_CITY` varchar(255) NOT NULL CHECK (length(LOCALISATION_CITY) > 0 AND length(LOCALISATION_CITY) < 255),
+    `LOCALISATION_ZIPCODE` int(11) NOT NULL CHECK (LOCALISATION_ZIPCODE LIKE '%____%'),
+    `LOCALISATION_COUNTRY` varchar(255) NOT NULL CHECK (length(LOCALISATION_COUNTRY) > 0 AND length(LOCALISATION_COUNTRY) < 255),
+    `LOCALISATION_COMMENT` varchar(255) NOT NULL CHECK (length(LOCALISATION_COMMENT) > 0 AND length(LOCALISATION_COMMENT) < 255),
+    PRIMARY KEY (`LOCALISATION_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO `LOCALISATION` (
+    `LOCALISATION_ID`,
+    `LOCALISATION_STREET`,
+    `LOCALISATION_CITY`,
+    `LOCALISATION_ZIPCODE`,
+    `LOCALISATION_COUNTRY`,
+    `LOCALISATION_COMMENT`
+  )
+  VALUES 
+  (
+    '1',
+    'Rue des Lilas',
+    'Brussels',
+    '1000',
+    'Belgium',
+    'Near the city center'
+  ),
+  (
+    '2',
+    'Avenue Louise',
+    'Brussels',
+    '1050',
+    'Belgium',
+    'High-end shopping district'
+  ),
+  (
+    '3',
+    'Rue des Bouchers',
+    'Brussels',
+    '1000',
+    'Belgium',
+    'Famous restaurant street'
+  ),
+  (
+    '4',
+    'Quai des Charbonnages',
+    'Antwerp',
+    '2000',
+    'Belgium',
+    'On the waterfront'
+  ),
+  (
+    '5',
+    'Grand-Place',
+    'Tournai',
+    '7500',
+    'Belgium',
+    'Historic town center'
+  ),
+  (
+    '6',
+    'Chaussée de Louvain',
+    'Leuven',
+    '3000',
+    'Belgium',
+    'University district'
+  );
+
+-- ----------------------------
 -- Table structure for MANAGER
 -- ----------------------------
 CREATE TABLE `MANAGER` (
-    `MANAGER_ID` int(11) CHECK (MANAGER_ID > 0),
+    `MANAGER_ID` int(11) /*CHECK (MANAGER_ID > 0)*/,
     FOREIGN KEY (`MANAGER_ID`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
       
@@ -594,20 +527,56 @@ INSERT INTO `MANAGER` (
   );
 
 -- ----------------------------
+-- Table structure for PLAYLIST
+-- ----------------------------
+CREATE TABLE `PLAYLIST` (
+    `PLAYLIST_NAME` varchar(255) CHECK (length(PLAYLIST_NAME) > 0),
+    PRIMARY KEY (`PLAYLIST_NAME`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+      
+INSERT INTO `PLAYLIST` (
+    `PLAYLIST_NAME`
+  )
+  VALUES (
+    'Vampire Mood'
+  ),
+  (
+    'Spooky'
+  ),
+  (
+    'Fantasy 1'
+  ),
+  (
+    'Fantasy 2'
+  ),
+  (
+    'Summer Vibes'
+  ),
+  (
+    'Beach'
+  ),
+  (
+    'Generic Playlist'
+  ),
+  (
+    'Basic Playlist'
+  );
+
+-- ----------------------------
 -- Table structure for SONG
 -- ----------------------------
 CREATE TABLE `SONG` (
-    `SONG_CD_NUMBER` int(11) CHECK (SONG_CD_NUMBER > 0),
+    `SONG_CD_NUMBER` int(11) /*CHECK (SONG_CD_NUMBER > 0)*/,
     `SONG_TRACK_NUMBER` int(11) CHECK (SONG_TRACK_NUMBER > 0),
     `SONG_TITLE` varchar(255) NOT NULL CHECK (length(SONG_TITLE) > 0 AND length(SONG_TITLE) < 255),
     `SONG_ARTIST` varchar(255) NOT NULL CHECK (length(SONG_ARTIST) > 0 AND length(SONG_ARTIST) < 255),
-    `SONG_DURATION` int(11) NOT NULL CHECK (SONG_DURATION > 0) CHECK (SONG_DURATION LIKE '%:%:%'),
+    `SONG_DURATION` int(11) NOT NULL CHECK (SONG_DURATION > 0) /*CHECK (SONG_DURATION LIKE '%:%:%')*/,
     `SONG_GENRE` varchar(255) NOT NULL CHECK (length(SONG_GENRE) > 0 AND length(SONG_GENRE) < 255),
     PRIMARY KEY (`SONG_TRACK_NUMBER`),
     FOREIGN KEY (`SONG_CD_NUMBER`) REFERENCES `CD` (`CD_NUMBER`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
       
-INSERT  INTO `SONG` (
+/*INSERT  INTO `SONG` (
     `SONG_CD_NUMBER`,
     `SONG_TRACK_NUMBER`,
     `SONG_TITLE`,
@@ -783,28 +752,48 @@ INSERT  INTO `SONG` (
     'Britney Spears',
     '5:11',
     'Pop'
-  );
+  );*/
+
 
 -- ----------------------------
--- Relationship structure for CONTAINS
+-- Table structure for THEME
 -- ----------------------------
-CREATE TABLE `CONTAINS`(
-    `PLAYLIST` varchar(255) CHECK (length(PLAYLIST) > 0 AND length(PLAYLIST) < 255),
-    `CD_NUMBER` int(11) CHECK (CD_NUMBER > 0),
-    `TRACK_NUMBER` int(11) CHECK (TRACK_NUMBER > 0),
-    FOREIGN KEY (`PLAYLIST`) REFERENCES `PLAYLIST` (`PLAYLIST_NAME`),
-    FOREIGN KEY (`CD_NUMBER`, `TRACK_NUMBER`) REFERENCES `SONG` (`SONG_CD_NUMBER`, `SONG_TRACK_NUMBER`),
-    PRIMARY KEY (`PLAYLIST`, `CD_NUMBER`, `TRACK_NUMBER`)
+CREATE TABLE `THEME` (
+    `THEME_NAME` varchar(255) CHECK (length(THEME_NAME) > 0 AND length(THEME_NAME) < 255),
+    PRIMARY KEY (`THEME_NAME`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+INSERT INTO `THEME` (
+    `THEME_NAME`
+  )
+  VALUES (
+    'Vampires'
+  ),
+  (
+    'Lord of the Rings'
+  ),
+  (
+    'Tropical'
+  ),
+  (
+    'Mean Girls'
+  ),
+  (
+    'Clueless'
+  ),
+  (
+    'Matrix'
+  );
 
 -- ----------------------------
 -- RELATIONSHIP structure for SPECIALISATION
 -- ----------------------------
 CREATE TABLE `SPECIALISATION` (
-    `SPECIALISATION_ID_DJ` int(11) CHECK (SPECIALISATION_ID_DJ > 0),
-    `SPECIALISATION_NAME_GENRE` varchar(255) CHECK (length(SPECIALISATION_NAME_GENRE) > 0 AND length(SPECIALISATION_NAME_GENRE) < 255),
+    `SPECIALISATION_ID_DJ` int(11) /*CHECK (SPECIALISATION_ID_DJ > 0)*/,
+    `SPECIALISATION_NAME_GENRE` varchar(255) /*CHECK (length(SPECIALISATION_NAME_GENRE) > 0 AND length(SPECIALISATION_NAME_GENRE) < 255)*/,
     FOREIGN KEY (`SPECIALISATION_ID_DJ`) REFERENCES `DJ` (`DJ_ID`) ON UPDATE CASCADE,
-    FOREIGN KEY (`SPECIALISATION_NAME_GENRE`) REFERENCES `GENRE` (`NAME_GENRE`) ON UPDATE CASCADE,
+    /*FOREIGN KEY (`SPECIALISATION_NAME_GENRE`) REFERENCES `GENRE` (`NAME_GENRE`) ON UPDATE CASCADE,*/
     PRIMARY KEY (`SPECIALISATION_ID_DJ`, `SPECIALISATION_NAME_GENRE`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -822,8 +811,8 @@ CREATE TABLE `SPECIALISATION`
 -- RELATIONSHIP structure for SUITABLEFOR
 -- ----------------------------
 CREATE TABLE `SUITABLEFOR`(
-    `SUITABLEFOR_NAME_PLAYLIST` varchar(255) CHECK (length(SUITABLEFOR_NAME_PLAYLIST) > 0 AND length(SUITABLEFOR_NAME_PLAYLIST) < 255),
-    `SUITABLEFOR_NAME_THEME` varchar(255) CHECK (length(SUITABLEFOR_NAME_THEME) > 0 AND length(SUITABLEFOR_NAME_THEME) < 255),
+    `SUITABLEFOR_NAME_PLAYLIST` varchar(255) /*CHECK (length(SUITABLEFOR_NAME_PLAYLIST) > 0 AND length(SUITABLEFOR_NAME_PLAYLIST) < 255)*/,
+    `SUITABLEFOR_NAME_THEME` varchar(255) /*CHECK (length(SUITABLEFOR_NAME_THEME) > 0 AND length(SUITABLEFOR_NAME_THEME) < 255)*/,
     FOREIGN KEY (`SUITABLEFOR_NAME_PLAYLIST`) REFERENCES `PLAYLIST` (`PLAYLIST_NAME`) ON UPDATE CASCADE,
     FOREIGN KEY (`SUITABLEFOR_NAME_THEME`) REFERENCES `THEME` (`THEME_NAME`) ON UPDATE CASCADE,
     PRIMARY KEY (`SUITABLEFOR_NAME_PLAYLIST`, `SUITABLEFOR_NAME_THEME`)
@@ -833,9 +822,23 @@ CREATE TABLE `SUITABLEFOR`(
 -- RELATIONSHIP structure for SUPERVISION
 -- ----------------------------
 CREATE TABLE `SUPERVISION`(
-    `SUPERVISION_ID_MANAGER` int(11) CHECK (SUPERVISION_ID_MANAGER > 0),
-    `SUPERVISION_ID_EMPLOYEE` int(11) CHECK (SUPERVISION_ID_EMPLOYEE > 0),
+    `SUPERVISION_ID_MANAGER` int(11) /*CHECK (SUPERVISION_ID_MANAGER > 0)*/,
+    `SUPERVISION_ID_EMPLOYEE` int(11) /*CHECK (SUPERVISION_ID_EMPLOYEE > 0)*/,
     FOREIGN KEY (`SUPERVISION_ID_MANAGER`) REFERENCES `MANAGER` (`MANAGER_ID`) ON UPDATE CASCADE,
     FOREIGN KEY (`SUPERVISION_ID_EMPLOYEE`) REFERENCES `EMPLOYEE` (`EMP_ID`) ON UPDATE CASCADE,
     PRIMARY KEY (`SUPERVISION_ID_EMPLOYEE`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- ----------------------------
+-- Relationship structure for CONTAINS
+-- ----------------------------
+CREATE TABLE `CONTAINS`(
+    `PLAYLIST` varchar(255) /*CHECK (length(PLAYLIST) > 0 AND length(PLAYLIST) < 255)*/,
+    `CD_NUMBER` int(11) /*CHECK (CD_NUMBER > 0)*/,
+    `TRACK_NUMBER` int(11) /*CHECK (TRACK_NUMBER > 0)*/,
+    FOREIGN KEY (`PLAYLIST`) REFERENCES `PLAYLIST` (`PLAYLIST_NAME`),
+    FOREIGN KEY (`CD_NUMBER`, `TRACK_NUMBER`) REFERENCES `SONG` (`SONG_CD_NUMBER`, `SONG_TRACK_NUMBER`),
+    PRIMARY KEY (`PLAYLIST`, `CD_NUMBER`, `TRACK_NUMBER`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
