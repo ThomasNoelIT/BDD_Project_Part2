@@ -1,14 +1,10 @@
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */
-;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */
-;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */
-;
-/*!40101 SET NAMES utf8mb4 */
-;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
 
 -- ----------------------------
@@ -24,11 +20,11 @@ CREATE TABLE `CD` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 INSERT INTO `CD` (
-    `CD_NUMBER`,
-    `TITLE`,
-    `PRODUCER`,
-    `YEAR`,
-    `COPIES`
+  `CD_NUMBER`,
+  `TITLE`,
+  `PRODUCER`,
+  `YEAR`,
+  `COPIES`
   )
 VALUES (
     '1',
@@ -36,7 +32,7 @@ VALUES (
     'William Orbit',
     '1998',
     '2'
-  ),
+    ),
   (
     '2',
     'The Velvet Rope',
@@ -264,7 +260,7 @@ VALUES (
     'Madeline`s Divorce Party Part II',
     '2023-04-03',
     'Madeline want to celebrate her divorce and party hard. On the second day, she want to get back on her feet with a tropical theme. We need lots of balloons to brighten up the place.',
-    '1T',
+    '1',
     '2',
     '5',
     '9',
@@ -562,6 +558,7 @@ INSERT INTO `PLAYLIST` (
     'Basic Playlist'
   );
 
+/*à revoir*/
 -- ----------------------------
 -- Table structure for SONG
 -- ----------------------------
@@ -572,11 +569,11 @@ CREATE TABLE `SONG` (
     `SONG_ARTIST` varchar(255) NOT NULL CHECK (length(SONG_ARTIST) > 0 AND length(SONG_ARTIST) < 255),
     `SONG_DURATION` int(11) NOT NULL CHECK (SONG_DURATION > 0) /*CHECK (SONG_DURATION LIKE '%:%:%')*/,
     `SONG_GENRE` varchar(255) NOT NULL CHECK (length(SONG_GENRE) > 0 AND length(SONG_GENRE) < 255),
-    PRIMARY KEY (`SONG_TRACK_NUMBER`),
+    PRIMARY KEY (`SONG_TRACK_NUMBER`,SONG_CD_NUMBER),
     FOREIGN KEY (`SONG_CD_NUMBER`) REFERENCES `CD` (`CD_NUMBER`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
       
-/*INSERT  INTO `SONG` (
+INSERT  INTO `SONG` (
     `SONG_CD_NUMBER`,
     `SONG_TRACK_NUMBER`,
     `SONG_TITLE`,
@@ -752,7 +749,7 @@ CREATE TABLE `SONG` (
     'Britney Spears',
     '5:11',
     'Pop'
-  );*/
+  );
 
 
 -- ----------------------------
@@ -842,3 +839,16 @@ CREATE TABLE `CONTAINS`(
     PRIMARY KEY (`PLAYLIST`, `CD_NUMBER`, `TRACK_NUMBER`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+-- ------------------
+-- table structure for USER
+-- ------------------
+CREATE TABLE `users` (
+  `Login` varchar(20) NOT NULL,
+  `Pass` varchar(20) NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = latin1;
+
+INSERT INTO `users` (`Login`, `Pass`)
+VALUES ('Pierre', 'incorrect'),
+  ('Sam', 'motdepasse');
+
+LOAD DATA INFILE '/docker-entrypoint-initdb.d/users.csv' INTO TABLE `users` FIELDS TERMINATED BY ',' ENCLOSED BY '"' IGNORE 1 ROWS;
