@@ -1,0 +1,9 @@
+QUESTIONS A POSER ???
+
+SPECIALIZES doit être créer ? Ou bien on peut créer une clé étrangère autonome dans GENRE (self-refencing foreign key) ?
+
+En quelle année la société a été créée ? Pour CHECK date des évènements ?
+
+DJ et GENRE juste ID et nom ou + ?
+
+Faut-il encoder les data pour les relations ?
