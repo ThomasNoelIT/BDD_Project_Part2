@@ -14,7 +14,7 @@ session_start();
     if (isset($_POST['disconnect'])) {
         session_unset();
     }
-    $bdd = new PDO('mysql:host=db;dbname=groupXX', 'groupXX', 'secret');
+    $bdd = new PDO('mysql:host=db;dbname=groupXX','groupXX', 'secret');
     if ($bdd == NULL)
         echo "Problème de connection";
     if (isset($_POST["login"])) {
@@ -27,39 +27,8 @@ session_start();
     }
     if (isset($_SESSION['login'])) {
         echo "<h1>Bienvenue " . $_SESSION['login'] . "</h1><br>";
-        if (isset($_POST['texte'])) {
-            if ($_POST['texte'] == "departements") {
-                ?>
-                <?php
-                /*$req contient les tuples de la requête*/
-                $req = $bdd->query('SELECT * FROM department');
-                /*On affiche tous les résultats de la requête*/
-                echo "<table border=1>";
-                echo "<tr><th>DNO</th><th>DNAME</th></tr>";
-                while ($tuple = $req->fetch()) {
-                    echo "<tr><td>" . $tuple['DNO'] . "</td><td>" . $tuple['DNAME'] . "</td></tr>";
-                }
-                ?>
 
-                <?php
-            } else if ($_POST['texte'] == "employes") {
-                $req = $bdd->query("SELECT * FROM EMPLOYEE");
-                /*On affiche tous les résultats de la requête*/
-                echo "<table border=1>";
-                echo "<tr><th>EMP_ID</th><th>FIRST_NAME</th></tr>";
-                while ($tuple = $req->fetch()) {
-                    echo "<tr><td>" . $tuple['EMP_ID'] . "</td><td>" . $tuple['FIRST_NAME'] . "</td></tr>";
-                }
-            } elseif ($_POST['texte'] == "CD") {
-                $req = $bdd->query("SELECT * FROM CD");
-                /*On affiche tous les résultats de la requête*/
-                echo "<table border=1>";
-                echo "<tr><th>CD_ID</th><th>TITLE</th></tr>";
-                while ($tuple = $req->fetch()) {
-                    echo "<tr><td>" . $tuple['CD_NUMBER'] . "</td><td>" . $tuple['TITLE'] . "</td></tr>";
-                }
-            }
-        }
+
         ?>
 
         <!-- Formulaire pour se déconnecter -->
@@ -69,16 +38,35 @@ session_start();
                 <input type="submit" value="Deconnection">
             </p>
         </form>
-        <!-- Formulaire pour choisir ce que l'on veut voir -->
-        <h2>Que voulez vous voir?</h2>
+        <!-- Formulaire pour choisir ce que l'on veut faire -->
+        <h2>Que voulez vous faire?</h2>
+        <form method="post" action="MENU/SHOW.php">
+            <input type="submit" name="texte" value="SHOW"><br>
+        </form>
+        <br>
+        <form method="post" action="MENU/EVENT.php">
+            <input type="submit" name="texte" value="EVENT"><br>
+        </form>
+        <br>
+        <form method="post" action="MENU/UPDATE_LOCATION.php">
+            <input type="submit" name="texte" value="UPDATE_LOCATION"><br>
+        </form>
+        <br>
+        <form method="post" action="MENU/UPDATE_EVENT.php">
+            <input type="submit" name="texte" value="UPDATE_EVENT"><br>
+        </form>
+        <br>
+        <form method="post" action="MENU/UPDATE_CD.php">
+            <input type="submit" name="texte" value="UPDATE_CD"><br>
+        </form>
+        <br>
+        <form method="post" action="MENU/CD_DASHBOARD.php">
+            <input type="submit" name="texte" value="CD_DASHBOARD"><br>
+        </form>
+        <br>
         <form method="post" action="wendy.php">
-            <p>
-                <input type="submit" name="texte" value="CD"><br>
-                <input type="submit" name="texte" value="departements"><br>
-                <input type="submit" name="texte" value="employes"><br>
-            </p>
             <?php
-            if (isset($_POST['texte']))
+            if (isset($_POST['texte']) && $_POST['texte'] != "" && $_POST['texte'] != "RETOUR")
                 echo "Vous avez choisi : " . $_POST['texte'] . "<br>";
 
     } else {
