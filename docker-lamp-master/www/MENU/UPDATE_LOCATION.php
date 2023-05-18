@@ -222,9 +222,6 @@ if (!isset($_SESSION['login'])) {
     }
 
 
-
-
-
     //Application des modifications
     if (isset($_POST['LOCATION_ID']) && ($_POST['LOCATION_ID'] == 0)) {
         echo "Veuillez sélectionner un identifiant avant toute modification.<br>";

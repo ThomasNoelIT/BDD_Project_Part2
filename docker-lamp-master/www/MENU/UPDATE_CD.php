@@ -17,7 +17,10 @@ if (!isset($_SESSION['login'])) {
     <h1>CD UPDATE</h1>
     <?php
     $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
-    $req = $bdd->query("SELECT * FROM CD");
+    //Récupération des CDs
+    $bdd->beginTransaction();
+    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC LOCK IN SHARE MODE");
+    $bdd->commit();
     //Affichage des CDs
     echo "<head>";
     echo "<title>Table of CDs</title>";
@@ -49,7 +52,9 @@ if (!isset($_SESSION['login'])) {
         echo "</tr>";
     }
     echo "</table>";
-    $req = $bdd->query("SELECT * FROM CD");
+    $bdd->beginTransaction();
+    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC LOCK IN SHARE MODE");
+    $bdd->commit();
     ?>
 
     <label for="cd">Choose a CD :</label>
@@ -78,8 +83,10 @@ if (!isset($_SESSION['login'])) {
 
         // on affiche les chansons du CD choisi par un tableau    
         try {
-            $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER");
+            $bdd->beginTransaction();
+            $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER ORDER BY SONG_TITLE ASC LOCK IN SHARE MODE");
             $stmt->execute(array(':CD_NUMBER' => $_POST['CD_NUMBER']));
+            $bdd->commit();
             $songs = $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             echo "Erreur lors de la récupération des chansons : " . $e->getMessage();

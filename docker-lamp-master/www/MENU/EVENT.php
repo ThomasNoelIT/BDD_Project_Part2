@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-    // Rediriger l'utilisateur vers la page de connexion ou afficher un message d'erreur
+    // Redirect the user to the login page or display an error message
     header('Location: ../wendy.php');
     exit();
 }
@@ -9,10 +9,10 @@ if (!isset($_SESSION['login'])) {
 <!DOCTYPE html>
 <html>
 
-<h1>Tableau des événements</h1>
+<h1>Events Table</h1>
 
 <head>
-    <title>Tableau d'événements</title>
+    <title>Events Table</title>
     <style>
         table {
             width: 100%;
@@ -35,27 +35,28 @@ if (!isset($_SESSION['login'])) {
 <body>
     <?php
     $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
-
-    $req = $bdd->query("SELECT EVENT_NAME, EVENT_DATE, EVENT_RENTAL_FEES FROM EVENT ORDER BY EVENT_DATE, EVENT_NAME ");
+    $bdd->beginTransaction();
+    $req = $bdd->query("SELECT EVENT_NAME, EVENT_DATE, EVENT_RENTAL_FEES FROM EVENT ORDER BY EVENT_DATE, EVENT_NAME ASC LOCK IN SHARE MODE");
+    $bdd->commit();
 
     echo "<table>";
-    echo "<tr><th>Nom de l'événement</th><th>Prix en euro</th><th>Statut</th></tr>";
+    echo "<tr><th>Event Name</th><th>Price in Euro</th><th>Status</th></tr>";
 
-    // date d'aujourd'hui
+    // Today's date
     $today = date("Y-m-d");
     while ($tuple = $req->fetch()) {
-        // on récupère la date de l'événement
+        // Get the event date
         $EVENT_date = $tuple['EVENT_DATE'];
         $tuple['EVENT_PRICE'] = $tuple['EVENT_RENTAL_FEES'] + 1500;
         if ($tuple['EVENT_PRICE'] < 1500) {
             $tuple['EVENT_PRICE'] = 1500;
         }
         if ($EVENT_date < $today) {
-            $tuple['EVENT_STATUS'] = "PASSE";
+            $tuple['EVENT_STATUS'] = "PAST";
         } elseif ($EVENT_date > $today) {
-            $tuple['EVENT_STATUS'] = "FUTUR";
+            $tuple['EVENT_STATUS'] = "FUTURE";
         } else {
-            $tuple['EVENT_STATUS'] = "AUJOURD'HUI";
+            $tuple['EVENT_STATUS'] = "TODAY";
         }
         echo "<tr><td>" . $tuple['EVENT_NAME'] . "</td><td>" . $tuple['EVENT_PRICE'] . "</td><td>" . $tuple['EVENT_STATUS'] . "</td></tr>";
     }
@@ -64,7 +65,7 @@ if (!isset($_SESSION['login'])) {
     </br>
     </br>
     <form method="post" action="../wendy.php">
-        <input type="submit" value="RETOUR">
+        <input type="submit" value="BACK">
     </form>
 </body>
 

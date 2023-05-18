@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-    // Rediriger l'utilisateur vers la page de connexion ou afficher un message d'erreur
+    // Redirect the user to the login page or display an error message
     header('Location: ../wendy.php');
     exit();
 }
@@ -10,7 +10,7 @@ if (!isset($_SESSION['login'])) {
 <html>
 
 <head>
-    <title>Information sur les CDs</title>
+    <title>CD Information</title>
     <style>
         table {
             width: 100%;
@@ -29,7 +29,7 @@ if (!isset($_SESSION['login'])) {
         }
     </style>
 </head>
-<h1>Information sur les CDs</h1>
+<h1>CD Information</h1>
 
 <body>
     <?php
@@ -38,7 +38,7 @@ if (!isset($_SESSION['login'])) {
     $order_by_attribute = isset($_POST['order_by_attribute']) ? $_POST['order_by_attribute'] : 'SONG_CD_NUMBER';
     $order_by_sort = isset($_POST['order_by_sort']) ? $_POST['order_by_sort'] : 'ASC';
 
-
+    $bdd->beginTransaction();
     $req = $bdd->query("SELECT 
     subquery1.SONG_CD_NUMBER, 
     SEC_TO_TIME(SUM(TIME_TO_SEC(SONG_DURATION))) AS TOTAL_DURATION, 
@@ -85,11 +85,11 @@ JOIN
         SONG_CD_NUMBER) AS subquery3 ON SONG.SONG_CD_NUMBER = subquery3.SONG_CD_NUMBER
 GROUP BY 
     SONG.SONG_CD_NUMBER
-ORDER BY $order_by_attribute $order_by_sort
-");
+ORDER BY $order_by_attribute $order_by_sort LOCK IN SHARE MODE");
 
+    $bdd->commit();
     echo "<table>";
-    echo "<tr><th>Numéro de CD</th><th>Durée totale</th><th>Durée min</th><th>Durée max</th><th>Durée moyenne</th><th>Playlist</th><th>Genres</th></tr>";
+    echo "<tr><th>CD Number</th><th>Total Duration</th><th>Min Duration</th><th>Max Duration</th><th>Average Duration</th><th>Playlist</th><th>Genres</th></tr>";
     while ($tuple = $req->fetch()) {
         echo "<tr><td>" . $tuple['SONG_CD_NUMBER'] . "</td><td>" . $tuple['TOTAL_DURATION'] . "</td><td>" . $tuple['MIN_DURATION'] . "</td>
         <td>" . $tuple['MAX_DURATION'] . "</td><td>" . $tuple['AVG_DURATION'] . "</td><td>" . $tuple['COUNT_IN_PLAYLIST'] . "</td>
@@ -101,7 +101,7 @@ ORDER BY $order_by_attribute $order_by_sort
     </br>
     </br>
     <form method="post" action="../wendy.php">
-        <input type="submit" value="RETOUR">
+        <input type="submit" value="BACK">
     </form>
 </body>
 

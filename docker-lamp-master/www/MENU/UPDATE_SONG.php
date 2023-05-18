@@ -189,7 +189,6 @@ if (!isset($_SESSION['login'])) {
             }
 
             // Inserting the new song into the database
-    
             $req = $bdd->prepare("INSERT INTO SONG (SONG_TRACK_NUMBER, SONG_TITLE, SONG_ARTIST, SONG_GENRE, SONG_CD_NUMBER, SONG_DURATION) 
                                VALUES (?, ?, ?, ?, ?, ?)");
             $req->execute([$SONG_TRACK_NUMBER, $_POST['SONG_TITLE'], $_POST['SONG_ARTIST'], $_POST['SONG_GENRE'], $_SESSION['CD_NUMBER'], $SONG_DURATION]);
