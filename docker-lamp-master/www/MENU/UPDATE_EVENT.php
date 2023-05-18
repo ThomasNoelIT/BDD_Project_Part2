@@ -195,6 +195,8 @@ if (!isset($_SESSION['login'])) {
             <?php endforeach; ?>
         </select>
 
+        <input type='text' name='EVENT_TYPE' placeholder='Type'>
+
         <?php
         // =============================================================================================================
         try {
@@ -277,18 +279,18 @@ if (!isset($_SESSION['login'])) {
                 echo "Veuillez sélectionner une date future.<br>";
                 echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
                 exit(); // terminer le script pour éviter d'autres affichages indésirables
-            } else {
-                if (isset($_POST['MANAGER_ID']) && ($_POST['MANAGER_ID'] == 0)) {
-                    $req = $bdd->query("SELECT EVENT_ID_MANAGER FROM EVENT WHERE EVENT_DATE = '" . $_POST['EVENT_DATE'] . "'");
-                    $demande = $req->fetch(PDO::FETCH_ASSOC);
-                    $req = $bdd->query("SELECT EVENT_ID_MANAGER FROM EVENT WHERE EVENT_ID = " . $_POST['EVENT_ID']);
-                    $actuel = $req->fetch(PDO::FETCH_ASSOC);
-                    if ($demande['EVENT_ID_MANAGER'] == $actuel['EVENT_ID_MANAGER']) {
-                        echo "Date : La date sélectionnée engendre un conflit horaire pour le manager actuel de l'évènement.<br>";
-                        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
-                        //exit(); // terminer le script pour éviter d'autres affichages indésirables
-                    }
-                }
+            } else { /*
+           if (isset($_POST['MANAGER_ID']) && ($_POST['MANAGER_ID'] == 0)) {
+               $req = $bdd->query("SELECT EVENT_ID_MANAGER FROM EVENT WHERE EVENT_DATE = '" . $_POST['EVENT_DATE'] . "'");
+               $demande = $req->fetch(PDO::FETCH_ASSOC);
+               $req = $bdd->query("SELECT EVENT_ID_MANAGER FROM EVENT WHERE EVENT_ID = " . $_POST['EVENT_ID']);
+               $actuel = $req->fetch(PDO::FETCH_ASSOC);
+               if ($demande['EVENT_ID_MANAGER'] == $actuel['EVENT_ID_MANAGER']) {
+                   echo "Date : La date sélectionnée engendre un conflit horaire pour le manager actuel de l'évènement.<br>";
+                   echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
+                   //exit(); // terminer le script pour éviter d'autres affichages indésirables
+               }
+           }*/
 
                 if (isset($_POST['PLANNER_ID']) && ($_POST['PLANNER_ID'] == 0)) {
                     $req = $bdd->query("SELECT EVENT_ID_PLANNER FROM EVENT WHERE EVENT_DATE = '" . $_POST['EVENT_DATE'] . "'");
@@ -540,7 +542,8 @@ if (!isset($_SESSION['login'])) {
             echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
             exit(); // terminer le script pour éviter d'autres affichages indésirables
         } else {
-            if (isset($_POST['PLAYLIST_NAME']) && ($_POST['PLAYLIST_NAME'] != "")) { // l'utilisateur sélectionne également une nouvelle playlist en même temps : OK
+            // l'utilisateur sélectionne également une nouvelle playlist en même temps
+            if (isset($_POST['PLAYLIST_NAME']) && ($_POST['PLAYLIST_NAME'] != "") && ($_POST['PLAYLIST_NAME'] != 1)) { // si $_POST['PLAYLIST_NAME'] = 1, sélection de "aucune playlist" par l'utilisateur
                 $req = $bdd->prepare("SELECT SUITABLEFOR_NAME_PLAYLIST FROM SUITABLEFOR WHERE SUITABLEFOR_NAME_THEME = ?");
                 $req->execute(array($_POST['THEME_NAME']));
                 $demande = $req->fetch(PDO::FETCH_ASSOC);
@@ -550,7 +553,8 @@ if (!isset($_SESSION['login'])) {
                     echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
                     //exit();
                 }
-            } else { // OK
+            } else {
+                // l'utilisateur sélectionne uniquement un nouveau thème
                 $req = $bdd->prepare("SELECT EVENT_PLAYLIST_NAME FROM EVENT WHERE EVENT_ID = ?");
                 $req->execute(array($_POST['EVENT_ID']));
                 $actuel = $req->fetch(PDO::FETCH_ASSOC);
@@ -559,16 +563,32 @@ if (!isset($_SESSION['login'])) {
                 $req->execute(array($_POST['THEME_NAME']));
                 $demande = $req->fetch(PDO::FETCH_ASSOC);
 
-                if (strtolower($actuel['EVENT_PLAYLIST_NAME']) != strtolower($demande['SUITABLEFOR_NAME_PLAYLIST'])) { // conversion en minuscule pour éviter les problèmes de casse
-                    echo "Le thème sélectionné ne convient pas pour la playlist actuelle de l'évènement.<br>";
-                    echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
-                    //exit();
+                if ($actuel['EVENT_PLAYLIST_NAME'] != "") { //si aucune playlist enregistrée => pas de souci
+                    if (strtolower($actuel['EVENT_PLAYLIST_NAME']) != strtolower($demande['SUITABLEFOR_NAME_PLAYLIST'])) { // conversion en minuscule pour éviter les problèmes de casse
+                        echo "Le thème sélectionné ne convient pas pour la playlist actuelle de l'évènement.<br>";
+                        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
+                        //exit();
+                    }
                 }
             }
             $req = $bdd->prepare("UPDATE EVENT SET EVENT_THEME_NAME = ? WHERE EVENT_ID = ?");
             $req->execute(array($_POST['THEME_NAME'], $_POST['EVENT_ID']));
 
             echo "La modification du thème a été effectuée.<br>";
+            echo "Veuillez patienter pour la mise à jour de la page.<br>";
+            echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
+        }
+    }
+
+    // Modification du type d'évènement (random)
+    if (isset($_POST['EVENT_TYPE']) && ($_POST['EVENT_TYPE'] != "")) {
+        if (isset($_POST['EVENT_ID']) && ($_POST['EVENT_ID'] == 0)) {
+            echo "Veuillez sélectionner un identifiant avant toute modification.<br>";
+            echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
+            exit(); // terminer le script pour éviter d'autres affichages indésirables
+        } else {
+            $req = $bdd->query("UPDATE EVENT SET EVENT_TYPE = '" . $_POST['EVENT_TYPE'] . "' WHERE EVENT_ID = " . $_POST['EVENT_ID']);
+            echo "La modification du type d'évènement a été effectuée.<br>";
             echo "Veuillez patienter pour la mise à jour de la page.<br>";
             echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
         }
@@ -616,27 +636,30 @@ if (!isset($_SESSION['login'])) {
             echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
             exit(); // Terminer le script pour éviter d'autres affichages indésirables
         } else {
-            // vérification de la table SUITABLEFOR
-            $req = $bdd->prepare("SELECT EVENT_THEME_NAME FROM EVENT WHERE EVENT_ID = ?");
-            $req->execute(array($_POST['EVENT_ID']));
-            $actuel = $req->fetch(PDO::FETCH_ASSOC);
-
-            $req = $bdd->prepare("SELECT SUITABLEFOR_NAME_THEME FROM SUITABLEFOR WHERE SUITABLEFOR_NAME_PLAYLIST = ?");
-            $req->execute(array($_POST['PLAYLIST_NAME']));
-            $demande = $req->fetch(PDO::FETCH_ASSOC);
-
-            if (strtolower($actuel['EVENT_THEME_NAME']) != strtolower($demande['SUITABLEFOR_NAME_THEME'])) { // conversion en minuscule pour éviter les problèmes de casse
-                echo "La playlist sélectionnée ne convient pas pour le thème actuel de l'évènement.<br>";
-                echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
-                //exit();
-            }
-
             // Supprimer la playlist et laisser la case vide
             $playlistName = $_POST['PLAYLIST_NAME'];
             if ($playlistName == 1) {
                 $playlistName = "";
+            } else {
+                // vérification de la table SUITABLEFOR uniquement si l'utilisateur n'a pas sélectionné "Aucune playlist" 
+                // vérification si l'utilisateur modifie uniquement la playlist (la modification simultanée est testée dans la section thème)
+                $req = $bdd->prepare("SELECT EVENT_THEME_NAME FROM EVENT WHERE EVENT_ID = ?");
+                $req->execute(array($_POST['EVENT_ID']));
+                $actuel = $req->fetch(PDO::FETCH_ASSOC);
+
+                $req = $bdd->prepare("SELECT SUITABLEFOR_NAME_THEME FROM SUITABLEFOR WHERE SUITABLEFOR_NAME_PLAYLIST = ?");
+                $req->execute(array($_POST['PLAYLIST_NAME']));
+                $demande = $req->fetch(PDO::FETCH_ASSOC);
+
+                if (strtolower($actuel['EVENT_THEME_NAME']) != strtolower($demande['SUITABLEFOR_NAME_THEME'])) { // conversion en minuscule pour éviter les problèmes de casse
+                    echo "La playlist sélectionnée ne convient pas pour le thème actuel de l'évènement.<br>";
+                    echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_EVENT.php">';
+                    //exit();
+                }
             }
 
+            // vérification que le nombre de copies de CD disponibles est suffisant pour le changement de playlist
+    
             // Mise à jour de la playlist de l'événement
             $eventId = $_POST['EVENT_ID'];
             $stmt = $bdd->prepare("UPDATE EVENT SET EVENT_PLAYLIST_NAME = :playlistName WHERE EVENT_ID = :eventId");

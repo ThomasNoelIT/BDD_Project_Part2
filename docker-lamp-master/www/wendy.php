@@ -36,7 +36,7 @@ session_start();
             echo "Votre login/mot de passe est incorrect<br><br>";
     }
     if (isset($_SESSION['login'])) {
-        echo "<h1>Bienvenue " . htmlspecialchars($_SESSION['login']) . "</h1><br>";
+        echo "<h1>Welcome " . htmlspecialchars($_SESSION['login']) . "</h1><br>";
 
         ?>
         <!-- Formulaire pour se déconnecter -->
@@ -47,7 +47,7 @@ session_start();
             </p>
         </form>
         <!-- Formulaire pour choisir ce que l'on veut faire -->
-        <h2>Que voulez vous faire?</h2>
+        <h2>What do you want to do?</h2>
         <form method="post" action="MENU/AVAILABILITY_DASHBOARD_CD.php">
             <input type="submit" name="texte" value="AVAILABILITY_DASHBOARD_CD"><br>
         </form>
@@ -77,7 +77,7 @@ session_start();
     } else {
         ?>
         <!-- Formulaire pour se connecter -->
-        <h1>Veuillez entrer vos identifiants</h1>
+        <h1>Please enter your logs</h1>
         <form method="post" action="wendy.php">
             <p>
                 <input type="text" name="login" required>

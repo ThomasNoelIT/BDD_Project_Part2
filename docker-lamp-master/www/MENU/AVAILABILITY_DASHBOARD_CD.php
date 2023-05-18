@@ -78,24 +78,22 @@ if (!isset($_SESSION['login'])) {
     echo "<input type='submit' value='Trier'>";
     echo "</form>";
 
+    $query = $bdd->prepare("SELECT E.EVENT_DATE, E.EVENT_PLAYLIST_NAME, CD.CD_NUMBER, CD.TITLE, CD.PRODUCER, CD.YEAR, CD.COPIES, C.CONTAINS_PLAYLIST, C.CONTAINS_CD_NUMBER, C.CONTAINS_TRACK_NUMBER, COUNT(CD.CD_NUMBER) AS NUM_CD_USED
+    FROM EVENT E
+    JOIN CONTAINS C ON E.EVENT_PLAYLIST_NAME = C.CONTAINS_PLAYLIST
+    JOIN CD ON C.CONTAINS_CD_NUMBER = CD.CD_NUMBER
+    GROUP BY E.EVENT_DATE, E.EVENT_PLAYLIST_NAME, CD.CD_NUMBER, CD.TITLE, CD.PRODUCER, CD.YEAR, CD.COPIES, C.CONTAINS_PLAYLIST, C.CONTAINS_CD_NUMBER, C.CONTAINS_TRACK_NUMBER    
+    ORDER BY $order_by_attribute $order_by_sort");
 
-    $query = $bdd->prepare("SELECT DISTINCT EVENT.EVENT_DATE, EVENT.EVENT_PLAYLIST_NAME, CD.CD_NUMBER, CD.TITLE, CD.PRODUCER, CD.YEAR, CD.COPIES, SONG.SONG_TRACK_NUMBER, COUNT(CD.CD_NUMBER) AS NUM_CDS_USED
-FROM EVENT
-INNER JOIN CONTAINS ON CONTAINS.CONTAINS_PLAYLIST = EVENT.EVENT_PLAYLIST_NAME
-INNER JOIN SONG ON  SONG.SONG_TRACK_NUMBER = CONTAINS.CONTAINS_TRACK_NUMBER
-INNER JOIN CD ON CD.CD_NUMBER = CONTAINS.CONTAINS_CD_NUMBER
-GROUP BY EVENT.EVENT_DATE, EVENT.EVENT_PLAYLIST_NAME, CD.CD_NUMBER, CD.TITLE, CD.PRODUCER, CD.YEAR, CD.COPIES, SONG.SONG_TRACK_NUMBER
-ORDER BY $order_by_attribute $order_by_sort");
 
     $query->execute();
     $results = $query->fetchAll(PDO::FETCH_ASSOC);
 
+    //print('<pre>' . print_r($results, true) . '</pre>');
     //print('<pre>' . print_r($usedCDs, true) . '</pre>');
-    
+    echo "<br><br>";
 
     if ($order_by_attribute == 'EVENT_DATE') {
-
-        echo "<br><br>";
 
         // Grouper les résultats par date d'événement
         $groupedResults = [];
@@ -106,21 +104,6 @@ ORDER BY $order_by_attribute $order_by_sort");
             }
             $groupedResults[$eventDate][] = $row;
         }
-
-        foreach ($groupedResults as $eventDate => $cds) {
-            $usedCDs[$eventDate] = [];
-
-            foreach ($cds as $cd) {
-                $cdNumber = $cd['CD_NUMBER'];
-
-                if (!isset($usedCDs[$eventDate][$cdNumber])) {
-                    $usedCDs[$eventDate][$cdNumber] = 0;
-                }
-
-                $usedCDs[$eventDate][$cdNumber]++;
-            }
-        }
-
 
         echo "</form>";
         echo "<table border='1'>";
@@ -134,8 +117,8 @@ ORDER BY $order_by_attribute $order_by_sort");
             // Afficher les caractéristiques du premier CD
             $firstCD = $cds[0];
             echo '<td>' . $firstCD['CD_NUMBER'] . '</td><td>' . $firstCD['TITLE'] . '</td><td>' . $firstCD['PRODUCER'] . '</td><td>' . $firstCD['YEAR'] . '</td><td>' . $firstCD['COPIES'];
-
-            echo '<td colspan="6">' . count($usedCDs[$eventDate]);
+            echo '<td colspan="6">' . $firstCD['NUM_CD_USED'];
+            //echo '<td colspan="6">' . $divisionResult[$cdKey];
             echo '</tr>';
 
             // Afficher les caractéristiques des autres CDs
@@ -145,18 +128,21 @@ ORDER BY $order_by_attribute $order_by_sort");
 
                     echo '<td>' . $cds[$i]['CD_NUMBER'] . '</td><td>' . $cds[$i]['TITLE'] . '</td><td>' . $cds[$i]['PRODUCER'] . '</td><td>' . $cds[$i]['YEAR'] . '</td><td>' . $cds[$i]['COPIES'];
 
-                    echo '<td colspan="6">' . count($usedCDs[$eventDate]);
+                    if ($cds[$i]['NUM_CD_USED'] > $cds[$i]['COPIES']) {
+                        echo '<td colspan="6"><span style="color: red;">' . $cds[$i]['NUM_CD_USED'] . '</span></td>';
+                    } else {
+                        echo '<td colspan="6">' . $cds[$i]['NUM_CD_USED'];
+                    }
 
+                    //echo '<td colspan="6">' . $divisionResult[$cdKey];
+    
                 }
                 echo '</tr>';
             }
         }
 
-
         echo '</table>';
     } else {
-
-        echo "<br><br>";
 
         // Grouper les résultats par date d'événement
         $groupedResults = [];
@@ -188,7 +174,11 @@ ORDER BY $order_by_attribute $order_by_sort");
 
         foreach ($groupedResults as $row) {
             echo "<tr><td>" . $row['EVENT_DATE'] . "</td><td>" . $row['CD_NUMBER'] . "</td><td>" . $row['TITLE'] . "</td><td>" . $row['PRODUCER'] . "</td><td>" . $row['YEAR'] . "</td><td>" . $row['COPIES'];
-            echo '<td colspan="6">' . count($usedCDs[$row['CD_NUMBER']]);
+            if ($row['NUM_CD_USED'] > $row['COPIES']) {
+                echo '<td colspan="6"><span style="color: red;">' . $row['NUM_CD_USED'] . '</span></td>';
+            } else {
+                echo '<td colspan="6">' . $row['NUM_CD_USED'];
+            }
         }
         print($event_date);
 
@@ -196,23 +186,6 @@ ORDER BY $order_by_attribute $order_by_sort");
 
         echo '</table>';
     }
-    /*
-    // Tri des CDs par CD_NUMBER
-    usort($results, function($a, $b) {
-        return $a['CD_NUMBER'] <=> $b['CD_NUMBER'];
-    });
-
-    // Affichage des résultats triés
-    echo "</form>";
-    echo "<table border='1'>";
-    echo "<tr><th>CD_NUMBER</th><th>Titre</th><th>Producteur</th><th>Année</th><th>Nombre de copies totale</th><th>Utilisé</th></tr>";
-
-    foreach ($results as $cd) {
-        echo '<tr>';
-        echo '<td>' . $cd['CD_NUMBER'] . '</td><td>' . $cd['TITLE'] . '</td><td>' . $cd['PRODUCER'] . '</td><td>' . $cd['YEAR'] . '</td><td>' . $cd['COPIES'];
-        echo '<td>' . $usedCDs[$eventDate][$cd['CD_NUMBER']] / $cd['COPIES'];
-        echo '</tr>';
-    }*/
 
     echo '</table>';
 
