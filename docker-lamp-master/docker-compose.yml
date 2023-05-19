@@ -19,8 +19,8 @@ services:
             # DO NOT FORGET TO UPDATE YOUR DATABASE, USERNAME, AND PASSWORD WITH THAT OF YOUR GROUP!
             MYSQL_DATABASE: group20
             MYSQL_USER: group20
-            MYSQL_PASSWORD: chathub
-            MYSQL_ROOT_PASSWORD: chathub
+            MYSQL_PASSWORD: motdepasse
+            MYSQL_ROOT_PASSWORD: motdepasse
         volumes:
             - ./dump:/docker-entrypoint-initdb.d
             - ./conf:/etc/mysql/conf.d

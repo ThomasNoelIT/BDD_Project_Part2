@@ -21,17 +21,15 @@ if (!isset($_SESSION['login'])) {
 
 
     // Connexion à la base de données
-    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     $_POST['CD_NUMBER'] = $_SESSION['CD_NUMBER'];
 
 
     $req2 = $bdd->query("SELECT * FROM SONG WHERE SONG_CD_NUMBER = " . $_SESSION['CD_NUMBER']);
 
     try {
-        $bdd->beginTransaction();
-        $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER LOCK IN SHARE MODE");
+        $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER");
         $stmt->execute(array(':CD_NUMBER' => $_POST['CD_NUMBER']));
-        $bdd->commit();
         $songs = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
         echo "Erreur lors de la récupération des chansons : " . $e->getMessage();
@@ -71,16 +69,12 @@ if (!isset($_SESSION['login'])) {
 
     echo "</table>";
 
-
-
     // Récupération des chansons du CD choisi
     if (isset($_POST['liste']) && ($_POST['liste'] == 1)) {
         $_SESSION['liste'] = $_POST['liste'];
         try {
-            $bdd->beginTransaction();
-            $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER LOCK IN SHARE MODE");
-            $stmt->execute(array(':CD_NUMBER' => $_POST['CD_NUMBER']));
-            $bdd->commit();
+            $stmt = $bdd->prepare("SELECT SONG_TRACK_NUMBER, SONG_TITLE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER");
+            $stmt->execute(array(':CD_NUMBER' => $_SESSION['CD_NUMBER']));
             $tracks = $stmt->fetchAll();
 
         } catch (PDOException $e) {
@@ -89,43 +83,44 @@ if (!isset($_SESSION['login'])) {
         }
 
         // Affichage de la liste déroulante
+        // Affichage de la liste déroulante
         echo "<h2>Which song do you want to update ?</h2>";
         // Modification d'une chanson
         ?>
         <form method="post" action="UPDATE_SONG.php">
             <select name="SONG_TRACK_NUMBER">
-                <option value="0">Choose a song</option>
+                <option value="0">Choisir une chanson</option>
                 <?php
                 foreach ($tracks as $track) {
                     echo "<option value='" . $track['SONG_TRACK_NUMBER'] . "'>" . $track['SONG_TITLE'] . "</option>";
                 }
                 ?>
             </select>
-            <input type='text' name='SONG_TITLE' placeholder='Title'>
-            <input type='time' name='SONG_DURATION' placeholder='Duration' step="1">
-            <input type='text' name='SONG_ARTIST' placeholder='Artist'>
+            <input type='text' name='SONG_TITLE' placeholder='Titre'>
+            <input type='time' name='SONG_DURATION' placeholder='Durée' step="1">
+            <input type='text' name='SONG_ARTIST' placeholder='Artiste'>
             <input type='text' name='SONG_GENRE' placeholder='Genre'>
 
-            <input type='submit' value='Submit'>
+            <input type='submit' value='Soumettre'>
         </form>
         <?php
     }
-    // Adding a song
+    //ajout d'une chanson
     else if (isset($_POST['liste']) && ($_POST['liste'] == 2)) {
         $_SESSION['liste'] = $_POST['liste'];
         ?>
             <form method="post" action="UPDATE_SONG.php">
-                <input type='text' name='SONG_TITLE' placeholder='Title'>
+                <input type='text' name='SONG_TITLE' placeholder='Titre'>
                 <input type='text' name='SONG_GENRE' placeholder='Genre'>
-                <input type='text' name='SONG_ARTIST' placeholder='Artist'>
-                <input type='time' name='SONG_DURATION' placeholder='Duration' step="1">
+                <input type='text' name='SONG_ARTIST' placeholder='Artiste'>
+                <input type='time' name='SONG_DURATION' placeholder='Durée' step="1">
 
-                <input type='submit' value='Submit'>
+                <input type='submit' value='Soumettre'>
             </form>
         <?php
     }
 
-    // Deleting a song
+    //suppression d'une chanson
     else if (isset($_POST['liste']) && ($_POST['liste'] == 3)) {
         $_SESSION['liste'] = $_POST['liste'];
         try {
@@ -134,20 +129,20 @@ if (!isset($_SESSION['login'])) {
             $tracks = $stmt->fetchAll();
 
         } catch (PDOException $e) {
-            echo "Error retrieving songs: " . $e->getMessage();
+            echo "Erreur lors de la récupération des chansons : " . $e->getMessage();
             exit();
         }
         ?>
                 <form method="post" action="UPDATE_SONG.php">
                     <select name="SONG_TRACK_NUMBER">
-                        <option value="0">Choose a song</option>
+                        <option value="0">Choisir une chanson</option>
                     <?php
                     foreach ($tracks as $track) {
                         echo "<option value='" . $track['SONG_TRACK_NUMBER'] . "'>" . $track['SONG_TITLE'] . "</option>";
                     }
                     ?>
                     </select>
-                    <input type='submit' value='Delete'>
+                    <input type='submit' value='Supprimer'>
                 </form>
         <?php
     }
@@ -172,84 +167,77 @@ if (!isset($_SESSION['login'])) {
     }
 
 
-    // Adding a song
+    //Ajout d'une chanson
     if (
         isset($_POST['SONG_TITLE']) && ($_POST['SONG_TITLE'] != "")
         && isset($_POST['SONG_GENRE']) && ($_POST['SONG_GENRE'] != "")
         && isset($_POST['SONG_DURATION']) && ($_POST['SONG_DURATION'] != "") && isset($_POST['SONG_ARTIST']) && ($_POST['SONG_ARTIST'] != "") && ($_SESSION['liste'] == 2)
     ) {
         try {
-            // Calculating the track number of the new song
+            // Calcul du numéro de piste de la nouvelle chanson
             $SONG_TRACK_NUMBER = count($songs) + 1;
 
-            // Converting the duration format to minutes
+            // Transformation du format de la durée en minutes
             $SONG_DURATION = $_POST['SONG_DURATION'];
             if (!preg_match('/^\d{1,2}:\d{2}:\d{2}$/', $_POST['SONG_DURATION'])) {
-                throw new Exception('The song duration must be in the format hh:mm:ss');
+                throw new Exception('La durée de la chanson doit être au format hh:mm:ss');
             }
 
-            // Inserting the new song into the database
+            // Insertion de la nouvelle chanson dans la base de données
+    
             $req = $bdd->prepare("INSERT INTO SONG (SONG_TRACK_NUMBER, SONG_TITLE, SONG_ARTIST, SONG_GENRE, SONG_CD_NUMBER, SONG_DURATION) 
-                               VALUES (?, ?, ?, ?, ?, ?)");
+                                   VALUES (?, ?, ?, ?, ?, ?)");
             $req->execute([$SONG_TRACK_NUMBER, $_POST['SONG_TITLE'], $_POST['SONG_ARTIST'], $_POST['SONG_GENRE'], $_SESSION['CD_NUMBER'], $SONG_DURATION]);
 
-            echo "The song has been added";
+            echo "L'ajout de la chanson a été effectué";
             echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_SONG.php">';
         } catch (Exception $e) {
-            echo "An error occurred: " . $e->getMessage();
+            echo "Une erreur est survenue : " . $e->getMessage();
         }
     } elseif (isset($_POST['SONG_TITLE']) && ($_POST['SONG_TITLE'] == "" && ($_SESSION['liste'] == 2))) {
-        echo "Please fill in all the fields";
+        echo "Veuillez remplir tous les champs";
     }
 
-
-    // Modifying the title
+    // Modification du titre
     if (isset($_POST['SONG_TRACK_NUMBER']) && ($_POST['SONG_TITLE'] != "" && ($_SESSION['liste'] == 1))) {
-        $bdd->beginTransaction();
+
         $req = $bdd->prepare("UPDATE SONG SET SONG_TITLE = ? WHERE SONG_TRACK_NUMBER = ? AND SONG_CD_NUMBER = ?");
         $req->execute([$_POST['SONG_TITLE'], $_POST['SONG_TRACK_NUMBER'], $_SESSION['CD_NUMBER']]);
-        $bdd->commit();
-        echo "The title modification has been made";
-
+        echo "La modification du titre a été effectuée";
+        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_SONG.php">';
         ?>
         <br>
         <?php
     }
-    // Modifying the duration
+    // Modification de la durée
     if (isset($_POST['SONG_TRACK_NUMBER']) && ($_POST['SONG_DURATION'] != "" && ($_SESSION['liste'] == 1))) {
-        $bdd->beginTransaction();
         $req = $bdd->prepare("UPDATE SONG SET SONG_DURATION = ? WHERE SONG_TRACK_NUMBER = ? AND SONG_CD_NUMBER = ?");
         $req->execute([$_POST['SONG_DURATION'], $_POST['SONG_TRACK_NUMBER'], $_SESSION['CD_NUMBER']]);
-        $bdd->commit();
         echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_SONG.php">';
-        echo "The duration modification has been made";
+        echo "La modification de la durée a été effectuée";
         ?>
         <br>
         <?php
     }
 
-    // Modifying the artist
+    // Modification de l'artiste
     if (isset($_POST['SONG_TRACK_NUMBER']) && ($_POST['SONG_ARTIST'] != "" && ($_SESSION['liste'] == 1))) {
-        $bdd->beginTransaction();
         $req = $bdd->prepare("UPDATE SONG SET SONG_ARTIST = ? WHERE SONG_TRACK_NUMBER = ? AND SONG_CD_NUMBER = ?");
         $req->execute([$_POST['SONG_ARTIST'], $_POST['SONG_TRACK_NUMBER'], $_SESSION['CD_NUMBER']]);
-        $bdd->commit();
         echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_SONG.php">';
 
-        echo "The artist modification has been made";
+        echo "La modification de l'artiste a été effectuée";
         ?>
         <br>
         <?php
     }
 
-    // Modifying the genre
+    // Modification du genre
     if (isset($_POST['SONG_TRACK_NUMBER']) && ($_POST['SONG_GENRE'] != "" && ($_SESSION['liste'] == 1))) {
-        $bdd->beginTransaction();
         $req = $bdd->prepare("UPDATE SONG SET SONG_GENRE = ? WHERE SONG_TRACK_NUMBER = ? AND SONG_CD_NUMBER = ?");
         $req->execute([$_POST['SONG_GENRE'], $_POST['SONG_TRACK_NUMBER'], $_SESSION['CD_NUMBER']]);
-        $bdd->commit();
         echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_SONG.php">';
-        echo "The genre modification has been made";
+        echo "La modification du genre a été effectuée";
     }
 
 
@@ -258,10 +246,10 @@ if (!isset($_SESSION['login'])) {
     <br>
 
     <form method="post" action='../wendy.php'>
-        <input type="submit" value="Back to menu">
+        <input type="submit" value="Retour au menu">
     </form>
     <br>
 
     <form method="post" action='UPDATE_CD.php'>
-        <input type="submit" value="Back to CDs menu">
+        <input type="submit" value="Retour au menu des CDs">
     </form>

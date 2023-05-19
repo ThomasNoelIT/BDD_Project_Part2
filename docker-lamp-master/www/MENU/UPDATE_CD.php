@@ -16,11 +16,9 @@ if (!isset($_SESSION['login'])) {
 <body>
     <h1>CD UPDATE</h1>
     <?php
-    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     //Récupération des CDs
-    $bdd->beginTransaction();
-    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC LOCK IN SHARE MODE");
-    $bdd->commit();
+    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC");
     //Affichage des CDs
     echo "<head>";
     echo "<title>Table of CDs</title>";
@@ -52,9 +50,7 @@ if (!isset($_SESSION['login'])) {
         echo "</tr>";
     }
     echo "</table>";
-    $bdd->beginTransaction();
-    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC LOCK IN SHARE MODE");
-    $bdd->commit();
+    $req = $bdd->query("SELECT * FROM CD ORDER BY CD_NUMBER ASC");
     ?>
 
     <label for="cd">Choose a CD :</label>
@@ -83,10 +79,8 @@ if (!isset($_SESSION['login'])) {
 
         // on affiche les chansons du CD choisi par un tableau    
         try {
-            $bdd->beginTransaction();
-            $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER ORDER BY SONG_TITLE ASC LOCK IN SHARE MODE");
+            $stmt = $bdd->prepare("SELECT SONG_TITLE, SONG_DURATION, SONG_ARTIST, SONG_GENRE FROM SONG WHERE SONG_CD_NUMBER = :CD_NUMBER ORDER BY SONG_TITLE ASC");
             $stmt->execute(array(':CD_NUMBER' => $_POST['CD_NUMBER']));
-            $bdd->commit();
             $songs = $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             echo "Erreur lors de la récupération des chansons : " . $e->getMessage();
@@ -147,7 +141,7 @@ if (!isset($_SESSION['login'])) {
     </br>
 
     <form method="post" action='../wendy.php'>
-        <input type="submit" value="Retour">
+        <input type="submit" value="BACK">
     </form>
 
 </body>

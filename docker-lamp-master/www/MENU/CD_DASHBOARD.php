@@ -33,7 +33,7 @@ if (!isset($_SESSION['login'])) {
 
 <body>
     <?php
-    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
 
     $order_by_attribute = isset($_POST['order_by_attribute']) ? $_POST['order_by_attribute'] : 'SONG_CD_NUMBER';
     $order_by_sort = isset($_POST['order_by_sort']) ? $_POST['order_by_sort'] : 'ASC';

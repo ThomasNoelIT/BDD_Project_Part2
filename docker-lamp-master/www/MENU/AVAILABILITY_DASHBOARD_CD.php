@@ -35,7 +35,7 @@ if (!isset($_SESSION['login'])) {
     <h1>CD Table</h1>
     <?php
     try {
-        $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+        $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     } catch (PDOException $e) {
         die("Error: " . $e->getMessage());
     }

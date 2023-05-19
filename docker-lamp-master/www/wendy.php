@@ -17,12 +17,12 @@ session_start();
     //Connection à la base de données
     
     try {
-        $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+        $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     } catch (PDOException $e) {
         die("Erreur : " . $e->getMessage());
     }
     if ($bdd == NULL)
-        echo "Problème de connection";
+        echo "Connection problem";
     if (isset($_POST["login"])) {
         $req = $bdd->prepare("SELECT * FROM users WHERE Login = :login");
         $req->bindValue(':login', $_POST["login"]);
@@ -33,7 +33,7 @@ session_start();
         if ($tuple) {
             $_SESSION['login'] = $tuple["Login"];
         } else
-            echo "Votre login/mot de passe est incorrect<br><br>";
+            echo "Your login/password is incorrect<br><br>";
     }
     if (isset($_SESSION['login'])) {
         echo "<h1>Welcome " . htmlspecialchars($_SESSION['login']) . "</h1><br>";
@@ -43,35 +43,42 @@ session_start();
         <form method="post" action="wendy.php">
             <p>
                 <input type="hidden" name="disconnect" value="yes">
-                <input type="submit" value="Deconnection">
+                <input type="submit" value="Disconnect">
             </p>
         </form>
         <!-- Formulaire pour choisir ce que l'on veut faire -->
         <h2>What do you want to do?</h2>
-        <form method="post" action="MENU/AVAILABILITY_DASHBOARD_CD.php">
-            <input type="submit" name="texte" value="AVAILABILITY_DASHBOARD_CD"><br>
+        <form method="post" action="SHOW/SHOW.php">
+            <input type="submit" name="texte" value="SHOW"><br>
         </form>
         <br>
-        <form method="post" action="MENU/UPDATE_EVENT.php">
-            <input type="submit" name="texte" value="UPDATE_EVENT"><br>
+        <form method="post" action="MENU/UPDATE_LOCATION.php">
+            <input type="submit" name="texte" value="UPDATE LOCATION"><br>
         </form>
         <br>
-        <form method="post" action="MENU/CD_DASHBOARD.php">
-            <input type="submit" name="texte" value="CD_DASHBOARD"><br>
+        <form method="post" action="MENU/UPDATE_CD.php">
+            <input type="submit" name="texte" value="UPDATE CD"><br>
         </form>
         <br>
         <form method="post" action="MENU/EVENT.php">
             <input type="submit" name="texte" value="EVENT"><br>
         </form>
         <br>
-        <form method="post" action="MENU/UPDATE_LOCATION.php">
-            <input type="submit" name="texte" value="UPDATE_LOCATION"><br>
+        <form method="post" action="MENU/AVAILABILITY_DASHBOARD_CD.php">
+            <input type="submit" name="texte" value="AVAILABILITY DASHBOARD CD"><br>
         </form>
         <br>
-        <form method="post" action="MENU/UPDATE_CD.php">
-            <input type="submit" name="texte" value="UPDATE_CD"><br>
+        <form method="post" action="MENU/UPDATE_EVENT.php">
+            <input type="submit" name="texte" value="UPDATE EVENT"><br>
         </form>
         <br>
+        <form method="post" action="MENU/CD_DASHBOARD.php">
+            <input type="submit" name="texte" value="CD DASHBOARD"><br>
+        </form>
+        <br>
+
+
+
         <?php
 
     } else {

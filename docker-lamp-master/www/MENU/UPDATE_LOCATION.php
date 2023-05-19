@@ -16,7 +16,7 @@ if (!isset($_SESSION['login'])) {
 <body>
     <h1>LOCATION UPDATE</h1>
     <?php
-    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     //Affichage des lieux
     $bdd->beginTransaction();
     $req = $bdd->query("SELECT * FROM LOCATION LOCK IN SHARE MODE");
@@ -211,6 +211,7 @@ if (!isset($_SESSION['login'])) {
         } else {
             echo "L'insertion n'a pas été effectuée";
         }
+        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_LOCATION.php">';
     } elseif (isset($_POST['LOCATION_STREET']) && ($_POST['LOCATION_STREET'] == "") && ($_POST['liste'] == 2)) {
         echo "Veuillez remplir le champ rue";
     } elseif (isset($_POST['LOCATION_CITY']) && ($_POST['LOCATION_CITY'] == "") && ($_POST['liste'] == 2)) {
@@ -247,7 +248,8 @@ if (!isset($_SESSION['login'])) {
 
 
     if (isset($_POST['LOCATION_ID'], $_POST['LOCATION_CITY']) && !empty($_POST['LOCATION_CITY'])) {
-        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_LOCATION.php">';
+
+        $bdd->beginTransaction();
         $req = $bdd->prepare("UPDATE LOCATION SET LOCATION_CITY = ? WHERE LOCATION_ID = ?");
         if ($req->execute([$_POST['LOCATION_CITY'], $_POST['LOCATION_ID']])) {
             echo "La modification de la ville a été effectuée";
@@ -273,6 +275,7 @@ if (!isset($_SESSION['login'])) {
             $bdd->rollback();
             echo "Une erreur est survenue lors de la modification du code postal";
         }
+        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_LOCATION.php">';
         ?>
         <br>
         <?php
@@ -288,6 +291,7 @@ if (!isset($_SESSION['login'])) {
             $bdd->rollback();
             echo "Une erreur est survenue lors de la modification du pays";
         }
+        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_LOCATION.php">';
         echo "<br>";
     }
 
@@ -303,7 +307,9 @@ if (!isset($_SESSION['login'])) {
             $bdd->rollback();
             echo "Une erreur est survenue lors de la modification du commentaire";
         }
+        echo '<meta http-equiv="refresh" content="3;URL=http://localhost/MENU/UPDATE_LOCATION.php">';
     }
+
     unset($SESSION['liste']);
 
     ?>

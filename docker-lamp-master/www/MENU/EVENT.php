@@ -34,7 +34,7 @@ if (!isset($_SESSION['login'])) {
 
 <body>
     <?php
-    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'chathub');
+    $bdd = new PDO('mysql:host=db;dbname=group20', 'group20', 'motdepasse');
     $bdd->beginTransaction();
     $req = $bdd->query("SELECT EVENT_NAME, EVENT_DATE, EVENT_RENTAL_FEES FROM EVENT ORDER BY EVENT_DATE, EVENT_NAME ASC LOCK IN SHARE MODE");
     $bdd->commit();

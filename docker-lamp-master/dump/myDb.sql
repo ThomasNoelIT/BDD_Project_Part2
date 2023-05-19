@@ -27,7 +27,7 @@ INSERT INTO `CD` (`CD_NUMBER`,`TITLE`,`PRODUCER`,`YEAR`,`COPIES`)
 VALUES
   ('1','Ray of Light','William Orbit','1998','2'),
   ('2','The Velvet Rope','Jimmy Jam and Terry Lewis','1997','3'),
-  ('3','Post','Björk','1995','3'),
+  ('3','Post','BjÃ¶rk','1995','3'),
   ('4','The Queen Is Dead','The Smiths, Morrissey and Johnny Marr','1986','3'),
   ('5','Stripped','Scott Storch and Linda Perry','2002','3'),
   ('6','...Baby On More Time','Max Martin and Rami Yacoub','1999','2');
@@ -110,11 +110,7 @@ VALUES
   ('4','Cynthia`s Goodbye Party','2023-04-03','Lydia wants to organise a goodbye party for her good friend Cynthia.','9','2','6','10','Tropical','Goodbye Party',
     '2','9000',''),
   ('5','Mother`s Birthday Party','2023-04-05','Sydney want`s to organize a suprise party for her daugher who`s really into vampires.','3','1','3','8','Vampires',
-    'Birthday','','','Spooky'),
-  ('6','Cynthia`s Goodbye Party','2023-04-03','Lydia wants to organise a goodbye party for her good friend Cynthia.','9','2','6','10','Tropical','Goodbye Party',
-    '2','9000',''),
-  ('7','Mother`s Birthday Party','2023-04-05','Sydney want`s to organize a suprise party for her daugher who`s really into vampires.','3','1','3','8','Vampires',
-    'Birthday','','','Basic Playlist');
+    'Birthday','','','Spooky');
 
 -- ----------------------------
 -- Table structure for MANAGER
@@ -162,13 +158,6 @@ VALUES
 -- ----------------------------
 -- Table structure for GENRE
 -- ----------------------------
-/*CREATE TABLE GENRE (
-  `ID_GENRE` int(11) AUTO_INCREMENT,
-  `NAME_GENRE` varchar(255) NOT NULL CHECK((length(NAME_GENRE) >= 0 AND length(NAME_GENRE) <= 255)),
-  `PARENT_ID` int(11) DEFAULT NULL,
-  PRIMARY KEY (ID_GENRE, NAME_GENRE),
-  CONSTRAINT FK_GENRE_PARENT FOREIGN KEY (PARENT_ID) REFERENCES GENRE (ID_GENRE)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;*/
 
 CREATE TABLE GENRE(
     NAME_GENRE VARCHAR(255) NOT NULL,
@@ -242,7 +231,6 @@ VALUES
   ('Generic Playlist'),
   ('Basic Playlist');
 
-/*à revoir*/
 -- ----------------------------
 -- Table structure for SONG
 -- ----------------------------
@@ -443,11 +431,5 @@ CREATE TABLE `users` (
   `Pass` varchar(20) NOT NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = latin1;
 
-INSERT INTO `users` (`Login`, `Pass`)
-VALUES
-  ('Pierre', 'incorrect'),
-  ('Sam', 'motdepasse'),
-  ('willow', 'pill'),
-  ('lady', 'camden');
 
 LOAD DATA INFILE '/docker-entrypoint-initdb.d/users.csv' INTO TABLE `users` FIELDS TERMINATED BY ',' ENCLOSED BY '"' IGNORE 1 ROWS;
